@@ -1,0 +1,56 @@
+{
+  "version": "2026-12-10",
+  "source": {
+    "name": "Artimuz merchant catalogue",
+    "url": "https://nightreign-seed-finder.com/merchant-patterns",
+    "catalogueVersion": "1.6.16",
+    "dataCredits": "Marco1522_ / ababab777; corrected and completed by Artimuz",
+    "buildAsset": "https://nightreign-seed-finder.com/_next/static/chunks/app/merchant-patterns/page-0f0b1e7528378450.js?dpl=dpl_5RE9HUAu2kcmyTUEFihm63QxmFKc",
+    "literalSha256": {
+      "weapons": "280896ececa93eed3670317cad677eaa7bfb5d4e0d22b74ab8ecb5cfbf0d6da4",
+      "skills": "4c27f1baf9fffb916ad18b0a3beedc497f0b4430313f6076571aa9051117a876",
+      "spells": "e216d21681a4166b33423adb01bec29042254ef59a4f153ec29e7bfd08ef04aa",
+      "consumables": "8d303f21b55afbd9e1e811c19909da1eacc11d7a3eae7e64dd1bf5f17b58d24f",
+      "effects": "a9eb1e2468a3591ac84e9cbf6feb80d5b80a8fb6fd910b0f5321097082c85f6f",
+      "legendaryGroups": "9c2fbdc0bdb0af9e186079e5f42bcaf281c30426562ab7cd1c9c5e8f8ea4a7eb",
+      "patterns": "6a8eb55aa5414d367574906fc82a6f6aca9c0f3238106f8177a44bc1297070d2"
+    }
+  },
+  "validation": {
+    "patterns": 21,
+    "equipmentRecordsComparedWithSource": 1050,
+    "normalWeaponsPerSet": 7,
+    "upgradedWeaponsPerSet": 14,
+    "legendaryWeaponsPerSet": 4,
+    "modeDifferences": {
+      "any": 127,
+      "passives": 126,
+      "price": 127,
+      "curse": 126,
+      "rarity": 29
+    },
+    "earlyFullHPPatternCount": {
+      "don": 8,
+      "normal": 9
+    },
+    "displayedSourceSpotChecks": [
+      "Set 4 Eclipse Crest Greatshield: Full-HP +32% in DoN; Cipher Pata has no Full-HP effect",
+      "Set 15 Frozen Needle: Full-HP +40% in DoN",
+      "Set 11 Harp Bow: DoN Skill Attack +18%, regular Reduced Skill FP Cost -18%"
+    ]
+  },
+  "files": {
+    "merchant-data-v2.js": {
+      "bytes": 276360,
+      "sha256": "9f7d7314467823a14052db44a55c9da51e29b56d3e2ff5702f18f2740c9a061a"
+    },
+    "compass-core-v2.js": {
+      "bytes": 11845,
+      "sha256": "a21a3c17e20096efed0cfb30430602026471e3f5a190352912f91b7f91736356"
+    },
+    "compass-app-v2.js": {
+      "bytes": 24520,
+      "sha256": "60b2772481dfb5dc8d3df38c2c49590eb9c61f727ede4a48113efed653bbd57a"
+    }
+  }
+}
