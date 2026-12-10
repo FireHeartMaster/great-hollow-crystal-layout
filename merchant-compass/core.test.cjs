@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const path=require('node:path');
-const C=require('./compass-core-v2.js');
+const C=require('./compass-core-v3.js');
 const context={window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(__dirname,'merchant-data-v2.js'),'utf8'),context);
 const catalogue=JSON.parse(JSON.stringify(context.window.MERCHANT_CATALOGUE));
@@ -121,5 +121,37 @@ test('every set has two real Normal-merchant reference names',()=>{
 });
 test('mode changes rebuild stable source effects without accumulating patches',()=>{
   assert.deepEqual(C.modeSets(catalogue,'don'),don);C.modeSets(catalogue,'normal');assert.deepEqual(C.modeSets(catalogue,'don'),don);
+});
+test('one observation narrows the available catalogue across all four merchant tabs',()=>{
+  const observation=new Map([['normal|pair|eclipse crest greatshield|'+fullHP,'yes']]);
+  const matching=C.remaining(don,observation);
+  assert.deepEqual(matching.map(s=>s.id),[4]);
+  const cases=[['normal','Eclipse Crest Greatshield','Star Fist'],['township','Erdtree Greatshield','Golden Order Seal'],['golden','Erdtree Greatshield','Golden Order Seal'],['legendary',"Marais Executioner's Sword",'Grafted Blade Greatsword']];
+  for(const [merchant,present,eliminated] of cases){
+    const choices=C.entries(matching,merchant);
+    assert.ok(choices.some(e=>e.kind==='item'&&e.name===present),merchant+' retains possible stock');
+    assert.ok(!choices.some(e=>e.kind==='item'&&e.name===eliminated),merchant+' removes eliminated stock');
+    assert.ok(choices.length<C.entries(don,merchant).length);
+    assert.ok(choices.every(e=>e.setIds.length===1&&e.setIds[0]===4));
+  }
+});
+test('an absent check stays describable and clearing it restores every merchant catalogue',()=>{
+  const key='normal|item|star fist',observations=new Map([[key,'no']]);
+  const matching=C.remaining(don,observations);
+  assert.equal(matching.length,17);
+  assert.ok(!C.entries(matching,'normal').some(e=>e.key===key));
+  assert.equal(C.describeObservation(key,don),'Star Fist');
+  assert.equal(observations.get(key),'no');
+  observations.delete(key);
+  for(const merchant of ['normal','township','golden','legendary'])assert.deepEqual(C.entries(C.remaining(don,observations),merchant),C.entries(don,merchant));
+});
+test('an identified set still offers five possible checks at every merchant',()=>{
+  const matching=[don[3]];
+  for(const merchant of ['normal','township','golden','legendary']){
+    const choices=C.suggestions(matching,merchant,priorities,new Map(),5);
+    assert.equal(choices.length,5,merchant+' uses the configured shortlist size');
+    assert.equal(new Set(choices.map(c=>c.key)).size,5);
+    assert.ok(choices.every(c=>C.observationMatches(matching[0],c.key,'yes')));
+  }
 });
 console.log(`${checks} regression checks passed.`);
